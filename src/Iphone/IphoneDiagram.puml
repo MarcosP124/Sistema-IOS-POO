@@ -1,0 +1,133 @@
+@startuml
+
+package AparelhoTelefonico{
+
+    interface AparelhoTelefonico {
+
+        +ligar()
+
+        +atender()
+
+        +iniciarCorreioVoz()
+
+    }
+
+    class Telefone implements AparelhoTelefonico {
+
+        +ligar()
+
+        +atender()
+
+        +iniciarCorreioVoz()
+
+    }
+
+}
+
+package NavegadorInternet{
+
+    interface NavegadorInternet {
+
+        +exibirPagina()
+
+        +adicionarNovaAba()
+
+        +atualizarPagina()
+
+    }
+
+    class Chrome implements NavegadorInternet {
+
+        +exibirPagina()
+
+        +adicionarNovaAba()
+
+        +atualizarPagina()
+
+    }
+
+    class Firefox implements NavegadorInternet {
+
+        +exibirPagina()
+
+        +adicionarNovaAba()
+
+        +atualizarPagina()
+
+    }
+
+}
+
+package ReprodutorMusical{
+
+    interface ReprodutorMusical {
+
+        +tocar()
+
+        +pausar()
+
+        +selecionarMusica()
+
+    }
+
+    class Spotify implements ReprodutorMusical {
+
+        +tocar()
+
+        +pausar()
+
+        +selecionarMusica()
+
+    }
+
+    class SoundClound implements ReprodutorMusical {
+
+        +tocar()
+
+        +pausar()
+
+        +selecionarMusica()
+
+    }
+
+}
+
+package Iphone{
+
+    
+
+    class IOS implements ReprodutorMusical, NavegadorInternet, AparelhoTelefonico {
+
+        + navegadorPadrao()
+
+        + reprodutorMusicalPadrao()
+
+        + telefonePadrao()
+
+    }
+
+    class iphone extends IOS{
+
+        + selecionarNavegador()
+
+        + selecionarReprodutorMusical()
+
+        + selecionarAparelhoTelefonico()
+
+    }
+
+    class CelularPedrinho {
+
+        + main()
+
+    }
+
+}
+
+CelularPedrinho --* iphone
+
+
+
+
+
+@enduml
